@@ -1,0 +1,9 @@
+[
+  {
+    "ticker": "EXAMPLE",
+    "entry_date": "2026-12-15",
+    "entry_price": 100.0,
+    "shares": 100,
+    "stop_price": 94.5
+  }
+]

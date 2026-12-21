@@ -6,7 +6,7 @@ POSITIONS_FILE = "positions.json"
 PRICES_FILE = "prices.json"
 
 # Add any extra tickers you hold manually (e.g. ["AAPL", "NVDA", "SPY"])
-EXTRA_TICKERS = []
+EXTRA_TICKERS = ["MU"]
 
 with open(POSITIONS_FILE, "r", encoding="utf-8") as f:
     raw = json.load(f)

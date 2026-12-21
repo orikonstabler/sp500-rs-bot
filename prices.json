@@ -1,9 +1,53 @@
 {
-  "updated_at": "2026-12-21T16:22:30.424954+00:00",
+  "updated_at": "2026-12-21T17:01:22.210527+00:00",
   "prices": {
+    "CBRS": {
+      "price": 139.08,
+      "prev_close": 142.52
+    },
+    "CELH": {
+      "price": 33.63,
+      "prev_close": 35.8
+    },
+    "CRWD": {
+      "price": 254.1,
+      "prev_close": 255.14
+    },
+    "GE": {
+      "price": 347.29,
+      "prev_close": 339.44
+    },
+    "LLY": {
+      "price": 1303.37,
+      "prev_close": 1315.0
+    },
+    "MRNA": {
+      "price": 244.53,
+      "prev_close": 240.76
+    },
     "MU": {
-      "price": 793.7,
+      "price": 798.43,
       "prev_close": 806.37
+    },
+    "NVDA": {
+      "price": 141.61,
+      "prev_close": 141.22
+    },
+    "ORCL": {
+      "price": 121.8,
+      "prev_close": 120.46
+    },
+    "SNDK": {
+      "price": 89.68,
+      "prev_close": 92.32
+    },
+    "TSM": {
+      "price": 355.14,
+      "prev_close": 355.06
+    },
+    "XOM": {
+      "price": 155.64,
+      "prev_close": 154.31
     }
   }
 }

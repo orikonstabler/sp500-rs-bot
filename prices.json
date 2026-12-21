@@ -1,53 +1,77 @@
 {
-  "updated_at": "2026-12-21T18:49:14.850232+00:00",
+  "updated_at": "2026-12-21T19:18:08.189528+00:00",
   "prices": {
     "CBRS": {
-      "price": 138.26,
-      "prev_close": 142.52
+      "price": 138.69,
+      "prev_close": 142.52,
+      "vol_1y": 1.1828,
+      "ret_1y": -0.5542
     },
     "CELH": {
-      "price": 33.55,
-      "prev_close": 35.8
+      "price": 33.39,
+      "prev_close": 35.8,
+      "vol_1y": 0.5815,
+      "ret_1y": -0.2473
     },
     "CRWD": {
-      "price": 255.6,
-      "prev_close": 255.14
+      "price": 255.73,
+      "prev_close": 255.14,
+      "vol_1y": 0.6103,
+      "ret_1y": 1.1172
     },
     "GE": {
-      "price": 347.01,
-      "prev_close": 339.44
+      "price": 347.15,
+      "prev_close": 339.44,
+      "vol_1y": 0.3526,
+      "ret_1y": 0.109
     },
     "LLY": {
-      "price": 1306.19,
-      "prev_close": 1315.0
+      "price": 1306.75,
+      "prev_close": 1315.0,
+      "vol_1y": 0.348,
+      "ret_1y": 0.2213
     },
     "MRNA": {
-      "price": 243.71,
-      "prev_close": 240.76
+      "price": 242.26,
+      "prev_close": 240.76,
+      "vol_1y": 1.3057,
+      "ret_1y": 5.9415
     },
     "MU": {
-      "price": 792.63,
-      "prev_close": 806.37
+      "price": 792.64,
+      "prev_close": 806.37,
+      "vol_1y": 0.8811,
+      "ret_1y": 1.869
     },
     "NVDA": {
-      "price": 141.62,
-      "prev_close": 141.22
+      "price": 141.0,
+      "prev_close": 141.22,
+      "vol_1y": 0.5278,
+      "ret_1y": -0.2294
     },
     "ORCL": {
-      "price": 121.5,
-      "prev_close": 120.46
+      "price": 121.44,
+      "prev_close": 120.46,
+      "vol_1y": 0.6143,
+      "ret_1y": -0.3797
     },
     "SNDK": {
-      "price": 91.57,
-      "prev_close": 92.32
+      "price": 91.6,
+      "prev_close": 92.32,
+      "vol_1y": 1.1351,
+      "ret_1y": 2.0399
     },
     "TSM": {
-      "price": 355.7,
-      "prev_close": 355.06
+      "price": 355.47,
+      "prev_close": 355.06,
+      "vol_1y": 0.4722,
+      "ret_1y": 0.2254
     },
     "XOM": {
-      "price": 155.78,
-      "prev_close": 154.31
+      "price": 155.89,
+      "prev_close": 154.31,
+      "vol_1y": 0.2806,
+      "ret_1y": 0.3544
     }
   }
 }

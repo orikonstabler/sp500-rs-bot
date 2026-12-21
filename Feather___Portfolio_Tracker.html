@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Feather" />
+  <meta name="theme-color" id="metaThemeColor" content="#000000" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMDAwMDAwIi8+PHBhdGggZmlsbD0iIzAwQzgwNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAsMzApIHNjYWxlKDUpIiBkPSJNMTkuOCAzLjJjLTMuOS0uMy04LjEgMS40LTExLjIgNC41LTIuNiAyLjYtNC4xIDYtNC4zIDkuNS0uMS42LS4yIDEuMi0uMiAxLjhsLS42IDEuOGMtLjEuNC4yLjguNi44aC4ybDEuOC0uNmMuNiAwIDEuMi0uMSAxLjgtLjIgMy41LS4yIDYuOS0xLjcgOS41LTQuMyAzLjEtMy4xIDQuOC03LjMgNC41LTExLjIgMC0xLjEtMS0yLjEtMi4xLTIuMXptLTMuNiAxMS43Yy0xLjggMS44LTQuMSAyLjktNi42IDMuMmw0LjgtNC44Yy40LS40LjQtMSAwLTEuNC0uNC0uNC0xLS40LTEuNCAwbC00LjggNC44Yy4zLTIuNSAxLjQtNC44IDMuMi02LjYgMi4zLTIuMyA1LjUtMy42IDguNi0zLjUuMSAzLjEtMS4yIDYuMy0zLjggOC4zeiIvPjwvc3ZnPg==" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMDAwMDAwIi8+PHBhdGggZmlsbD0iIzAwQzgwNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAsMzApIHNjYWxlKDUpIiBkPSJNMTkuOCAzLjJjLTMuOS0uMy04LjEgMS40LTExLjIgNC41LTIuNiAyLjYtNC4xIDYtNC4zIDkuNS0uMS42LS4yIDEuMi0uMiAxLjhsLS42IDEuOGMtLjEuNC4yLjguNi44aC4ybDEuOC0uNmMuNiAwIDEuMi0uMSAxLjgtLjIgMy41LS4yIDYuOS0xLjcgOS41LTQuMyAzLjEtMy4xIDQuOC03LjMgNC41LTExLjIgMC0xLjEtMS0yLjEtMi4xLTIuMXptLTMuNiAxMS43Yy0xLjggMS44LTQuMSAyLjktNi42IDMuMmw0LjgtNC44Yy40LS40LjQtMSAwLTEuNC0uNC0uNC0xLS40LTEuNCAwbC00LjggNC44Yy4zLTIuNSAxLjQtNC44IDMuMi02LjYgMi4zLTIuMyA1LjUtMy42IDguNi0zLjUuMSAzLjEtMS4yIDYuMy0zLjggOC4zeiIvPjwvc3ZnPg==" />
+  <title>Feather — Portfolio Tracker</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #000000;
+      --surface: #0D0F12;
+      --surface-elevated: #15181E;
+      --border: #1F2329;
+      --text: #FFFFFF;
+      --text-muted: #8B949E;
+      --accent: #00C805;
+      --accent-soft: rgba(0, 200, 5, 0.14);
+      --accent-glow: rgba(0, 200, 5, 0.42);
+    }
+
+    html.light {
+      --bg: #FFFFFF;
+      --surface: #F6F8FA;
+      --surface-elevated: #FFFFFF;
+      --border: #E5E8EC;
+      --text: #0B0D0F;
+      --text-muted: #66707A;
+    }
+
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .bg-app { background-color: var(--bg); }
+    .bg-surface { background-color: var(--surface); }
+    .bg-elevated { background-color: var(--surface-elevated); }
+    .border-app { border-color: var(--border); }
+    .text-app { color: var(--text); }
+    .text-muted { color: var(--text-muted); }
+    .accent-text { color: var(--accent); }
+    .accent-bg { background-color: var(--accent); }
+
+    .smooth-card {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, opacity 0.18s ease;
+    }
+    .smooth-card:active { transform: scale(0.985); }
+
+    .chart-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .nav-blur {
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    html.light .nav-blur {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* View & Modal Animations */
+    @keyframes tabEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tab-enter { animation: tabEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+    .animate-fade { animation: fadeIn 0.2s ease-out; }
+    .animate-sheet { animation: sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .purple-glow { box-shadow: 0 0 42px rgba(176, 102, 255, 0.14); }
+  </style>
+</head>
+<body class="min-h-screen pb-24 lg:pb-12">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-30 border-b border-app nav-blur pt-[env(safe-area-inset-top)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <button id="brandBtn" class="flex items-center gap-2.5 shrink-0 smooth-card">
+        <svg class="w-6 h-6 accent-text shrink-0 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.8 3.2c-3.9-.3-8.1 1.4-11.2 4.5-2.6 2.6-4.1 6-4.3 9.5-.1.6-.2 1.2-.2 1.8l-.6 1.8c-.1.4.2.8.6.8h.2l1.8-.6c.6 0 1.2-.1 1.8-.2 3.5-.2 6.9-1.7 9.5-4.3 3.1-3.1 4.8-7.3 4.5-11.2 0-1.1-1-2.1-2.1-2.1zm-3.6 11.7c-1.8 1.8-4.1 2.9-6.6 3.2l4.8-4.8c.4-.4.4-1 0-1.4-.4-.4-1-.4-1.4 0l-4.8 4.8c.3-2.5 1.4-4.8 3.2-6.6 2.3-2.3 5.5-3.6 8.6-3.5.1 3.1-1.2 6.3-3.8 8.3z"/>
+        </svg>
+        <span class="font-bold tracking-tight text-base sm:text-lg">Investing</span>
+      </button>
+
+      <!-- Desktop 3-Tab Switcher -->
+      <nav class="hidden lg:flex items-center gap-1 bg-surface border border-app p-1 rounded-full" id="desktopNav">
+        <button data-tab="home" class="nav-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200">Investing</button>
+        <button data-tab="bot" class="nav-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200">RS Bot</button>
+        <button data-tab="analytics" class="nav-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200">Allocation</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="syncRepoBtn" title="Sync positions.json & prices.json" class="w-9 h-9 rounded-full bg-surface border border-app flex items-center justify-center text-muted hover:text-app smooth-card">
+          <i data-lucide="refresh-cw" id="syncIcon" class="w-3.5 h-3.5"></i>
+        </button>
+        <button id="openAddBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold accent-bg text-black smooth-card hover:opacity-90">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>Add</span>
+        </button>
+        <button id="themeToggleBtn" title="Toggle Dark / Light" class="w-9 h-9 rounded-full bg-surface border border-app flex items-center justify-center text-app smooth-card hover:opacity-80">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7">
+
+    <!-- ==================== TAB 1: INVESTING ==================== -->
+    <section id="tab-home" class="tab-view">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+        <!-- LEFT COLUMN -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Hero Balance -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-sm font-medium text-muted flex items-center gap-2">
+                <span>Portfolio Value</span>
+                <span id="scrubBadge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-surface border border-app text-app tabular-nums"></span>
+              </p>
+              <span id="futureBadge" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-400">
+                1Y Projected · Based on Past Return
+              </span>
+            </div>
+            <h1 id="heroBalance" class="text-4xl sm:text-5xl font-bold tracking-tight tabular-nums leading-tight">$0.00</h1>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-sm">
+              <span id="heroDelta" class="font-semibold tabular-nums">▲ $0.00 (0.00%)</span>
+              <span id="heroSubLabel" class="text-muted text-xs sm:text-sm">Total return</span>
+            </div>
+          </div>
+
+          <!-- Interactive Scrubbing Chart -->
+          <div class="relative h-64 sm:h-72 w-full select-none">
+            <canvas id="mainChart" class="chart-canvas"></canvas>
+            <div id="chartEmptyHint" class="hidden absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-6">
+              <p class="text-xs sm:text-sm font-medium text-muted bg-app/90 px-3.5 py-1.5 rounded-full border border-app -translate-y-8">Add a holding or cash balance to see your chart come alive</p>
+            </div>
+          </div>
+
+          <!-- Timeframe Selector (including 1Y FUTURE projection!) -->
+          <div class="flex items-center justify-between border-b border-app pb-3 gap-2">
+            <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar" id="timeframeBar">
+              <button data-tf="1D" class="tf-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all duration-150">1D</button>
+              <button data-tf="1W" class="tf-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all duration-150">1W</button>
+              <button data-tf="1M" class="tf-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all duration-150">1M</button>
+              <button data-tf="3M" class="tf-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all duration-150">3M</button>
+              <button data-tf="YTD" class="tf-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all duration-150">YTD</button>
+              <button data-tf="1Y" class="tf-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all duration-150">1Y</button>
+              <button data-tf="ALL" class="tf-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all duration-150">ALL</button>
+              <button data-tf="FUTURE" class="tf-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all duration-150 border border-app">FUTURE 1Y</button>
+            </div>
+            <button id="chartStyleBtn" title="Switch Line / Candles" class="shrink-0 p-1.5 rounded-md hover:bg-surface text-muted hover:text-app smooth-card">
+              <i data-lucide="candlestick-chart" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Buying Power Row -->
+          <button id="cashBtn" class="w-full flex items-center justify-between py-3.5 px-4 rounded-2xl bg-surface border border-app hover:opacity-90 smooth-card text-left">
+            <div>
+              <p class="text-sm font-semibold">Buying power</p>
+              <p class="text-xs text-muted">Available cash · Tap to deposit or set</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="buyingPowerVal" class="text-base font-bold tabular-nums">$0.00</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+            </div>
+          </button>
+
+          <!-- Holdings Section -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-lg font-bold tracking-tight flex items-center gap-2">
+                Holdings
+                <span id="holdingsCount" class="text-xs font-medium px-2 py-0.5 rounded-full bg-surface border border-app text-muted">0</span>
+              </h2>
+              <div class="flex items-center gap-2" id="holdingsToolbar">
+                <div class="relative">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+                  <input id="searchInput" type="text" placeholder="Filter..." class="pl-8 pr-3 py-1.5 w-28 sm:w-36 rounded-full text-xs bg-surface border border-app focus:outline-none focus:border-neutral-500 text-app placeholder:text-muted" />
+                </div>
+                <select id="sortSelect" class="px-2.5 py-1.5 rounded-full text-xs bg-surface border border-app text-app focus:outline-none">
+                  <option value="value">Value</option>
+                  <option value="returnPct">Return %</option>
+                  <option value="returnAbs">Return $</option>
+                  <option value="ticker">A–Z</option>
+                </select>
+                <button id="pillToggleBtn" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-surface border border-app text-muted hover:text-app smooth-card whitespace-nowrap">
+                  Price
+                </button>
+              </div>
+            </div>
+
+            <div id="holdingsList"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR (Clean P&L & RS Bot Preview) -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="p-5 rounded-2xl bg-surface border border-app space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold">Profit &amp; Loss</h3>
+              <button id="sideAddBtn" class="text-xs font-semibold accent-text hover:opacity-80">+ Add Holding</button>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-muted">Invested (Cost)</span>
+                <span id="sideCost" class="font-semibold tabular-nums">$0.00</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-muted">Unrealized P&amp;L</span>
+                <span id="sideUnrealized" class="font-bold tabular-nums">$0.00</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-muted">Realized P&amp;L</span>
+                <span id="sideRealized" class="font-bold tabular-nums">$0.00</span>
+              </div>
+              <div class="flex justify-between items-center pt-2.5 border-t border-app">
+                <span class="text-xs font-medium">Total Return</span>
+                <span id="sideTotalRet" class="font-bold tabular-nums">$0.00 (0.00%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-surface border border-app space-y-3 purple-glow">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 via-fuchsia-500 to-indigo-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="radar" class="w-4 h-4 text-white"></i>
+                </div>
+                <div>
+                  <p class="text-[10px] font-semibold text-purple-400 uppercase tracking-wider">sp500-rs-bot</p>
+                  <h3 class="text-sm font-bold leading-tight">Active Swings</h3>
+                </div>
+              </div>
+              <button data-goto="bot" class="text-xs text-muted hover:text-app">View</button>
+            </div>
+            <div id="sideBotPreview" class="space-y-2"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-app text-xs text-muted leading-relaxed">
+            <div class="flex items-center justify-between mb-1">
+              <strong class="text-app font-semibold">Live Repo Sync</strong>
+              <span id="syncStatusText" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface border border-app">Local mode</span>
+            </div>
+            When hosted in <code class="text-[11px] text-app">sp500-rs-bot</code>, this app auto-reads <code class="text-[11px]">positions.json</code> and <code class="text-[11px]">prices.json</code> on launch. Tap any holding to adjust it anytime.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: RS BOT ==================== -->
+    <section id="tab-bot" class="tab-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-400 mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+            S&amp;P 500 IBD Relative Strength
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">RS Bot Swings</h1>
+          <p class="text-xs sm:text-sm text-muted mt-1">Track your bot entries, 2.0× ATR trailing stops, and 20-session time stops.</p>
+        </div>
+        <button id="addBotBtn" class="px-4 py-2 rounded-full text-xs font-bold accent-bg text-black smooth-card hover:opacity-90 flex items-center gap-1.5 self-start sm:self-auto">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          Add RS Bot Trade
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-4 rounded-2xl bg-surface border border-app">
+          <p class="text-[11px] text-muted">Open Swings</p>
+          <p id="botKpiOpen" class="text-2xl font-bold tabular-nums mt-1">0</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-surface border border-app">
+          <p class="text-[11px] text-muted">Capital Deployed</p>
+          <p id="botKpiCapital" class="text-2xl font-bold tabular-nums mt-1">$0.00</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-surface border border-app">
+          <p class="text-[11px] text-muted">Unrealized P&amp;L</p>
+          <p id="botKpiPnl" class="text-2xl font-bold tabular-nums mt-1">$0.00</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-surface border border-app">
+          <p class="text-[11px] text-muted">Closest to Stop</p>
+          <p id="botKpiClosest" class="text-xl font-bold tabular-nums mt-1">—</p>
+        </div>
+      </div>
+
+      <div id="botGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: FUNCTIONAL ALLOCATION & REBALANCER ==================== -->
+    <section id="tab-analytics" class="tab-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Allocation &amp; Rebalance</h1>
+          <p class="text-xs sm:text-sm text-muted mt-1">Tap any slice to inspect it, or set target weights to see exact buy/sell amounts.</p>
+        </div>
+        <div class="flex items-center gap-1 p-1 rounded-full bg-surface border border-app self-start" id="allocFilterBar">
+          <button data-af="all" class="af-btn px-3 py-1 rounded-full text-xs font-semibold transition">All</button>
+          <button data-af="core" class="af-btn px-3 py-1 rounded-full text-xs font-semibold transition">Core</button>
+          <button data-af="rs-bot" class="af-btn px-3 py-1 rounded-full text-xs font-semibold transition">RS Bot</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive Donut -->
+        <div class="lg:col-span-5 p-6 rounded-3xl bg-surface border border-app flex flex-col items-center justify-center purple-glow space-y-4">
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72">
+            <canvas id="allocCanvas" class="w-full h-full cursor-pointer"></canvas>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-6">
+              <p id="allocCenterTitle" class="text-[11px] uppercase tracking-wider text-muted font-semibold">Total Equity</p>
+              <p id="allocCenterVal" class="text-2xl font-bold tabular-nums mt-0.5">$0.00</p>
+              <p id="allocCenterSub" class="text-xs font-semibold tabular-nums mt-0.5 accent-text">0 assets</p>
+            </div>
+          </div>
+          <div id="allocSelectedAction" class="hidden w-full">
+            <button id="allocOpenHoldingBtn" class="w-full py-2.5 rounded-full text-xs font-bold bg-elevated border border-app hover:opacity-85 smooth-card">
+              Open Holding Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Functional Rebalancer Table -->
+        <div class="lg:col-span-7 p-5 rounded-3xl bg-surface border border-app space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Target Weights &amp; Rebalancer</h2>
+              <p class="text-[11px] text-muted">Edit target % per asset to calculate buy/sell amounts</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="targetSumBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-elevated border border-app tabular-nums">Target: 0%</span>
+              <button id="equalWeightBtn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-elevated border border-app hover:opacity-80 smooth-card">Equal %</button>
+            </div>
+          </div>
+
+          <div id="rebalanceList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Winners & Losers -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-surface border border-app space-y-3">
+          <h3 class="text-sm font-bold text-[#00C805] flex items-center gap-1.5">
+            <i data-lucide="trending-up" class="w-4 h-4"></i>
+            Best Performers
+          </h3>
+          <div id="winnersList" class="space-y-2"></div>
+        </div>
+        <div class="p-5 rounded-2xl bg-surface border border-app space-y-3">
+          <h3 class="text-sm font-bold text-[#FF5000] flex items-center gap-1.5">
+            <i data-lucide="trending-down" class="w-4 h-4"></i>
+            Lagging Positions
+          </h3>
+          <div id="losersList" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE 3-TAB BOTTOM NAV -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-app nav-blur pb-[env(safe-area-inset-bottom)]">
+    <div class="max-w-md mx-auto h-14 flex items-center justify-around">
+      <button data-tab="home" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 w-20 h-full smooth-card">
+        <i data-lucide="trending-up" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Investing</span>
+      </button>
+      <button data-tab="bot" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 w-20 h-full smooth-card">
+        <i data-lucide="radar" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">RS Bot</span>
+      </button>
+      <button data-tab="analytics" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 w-20 h-full smooth-card">
+        <i data-lucide="pie-chart" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Allocation</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: ADD / EDIT HOLDING ==================== -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
+    <div class="w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-app border border-app p-5 sm:p-6 space-y-4 animate-sheet">
+      <div class="flex items-center justify-between">
+        <h2 id="addModalTitle" class="text-lg font-bold">Add Holding</h2>
+        <button id="closeAddModalBtn" class="p-1.5 rounded-full hover:bg-surface text-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-surface border border-app">
+        <button type="button" id="modeBuyBtn" class="py-1.5 rounded-full text-xs font-bold transition">BUY / ADD</button>
+        <button type="button" id="modeSellBtn" class="py-1.5 rounded-full text-xs font-bold transition">SELL / CLOSE</button>
+      </div>
+
+      <form id="tradeForm" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-muted mb-1">Ticker *</label>
+            <input id="inTicker" type="text" required placeholder="AAPL" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-app text-sm uppercase focus:outline-none focus:border-neutral-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-muted mb-1">Name (optional)</label>
+            <input id="inName" type="text" placeholder="Apple Inc." class="w-full px-3 py-2.5 rounded-xl bg-surface border border-app text-sm focus:outline-none focus:border-neutral-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-medium text-muted mb-1">Shares *</label>
+            <input id="inShares" type="number" step="any" min="0.0001" required placeholder="10" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-app text-sm tabular-nums focus:outline-none" />
+          </div>
+          <div>
+            <label id="inEntryLabel" class="block text-[11px] font-medium text-muted mb-1">Buy Price *</label>
+            <input id="inBuyPrice" type="number" step="any" min="0.01" required placeholder="150.00" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-app text-sm tabular-nums focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-muted mb-1">Current Price</label>
+            <input id="inCurPrice" type="number" step="any" min="0.01" placeholder="Same" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-app text-sm tabular-nums focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center px-3 py-2 rounded-xl bg-surface border border-app text-xs">
+          <span class="text-muted">Order Value</span>
+          <span id="inOrderEst" class="font-bold tabular-nums">$0.00</span>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+          <input id="inIsBot" type="checkbox" class="w-4 h-4 rounded accent-[#B066FF]" />
+          <span>Tag as <strong>RS Bot Swing Trade</strong></span>
+        </label>
+
+        <div id="botExtraFields" class="hidden grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-surface border border-purple-500/30">
+          <div>
+            <label class="block text-[10px] text-muted mb-1">ATR (14)</label>
+            <input id="inAtr" type="number" step="any" min="0" placeholder="2.50" class="w-full px-2 py-1.5 rounded-lg bg-elevated border border-app text-xs tabular-nums focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-muted mb-1">Stop Loss</label>
+            <input id="inStop" type="number" step="any" min="0" placeholder="Auto 2×ATR" class="w-full px-2 py-1.5 rounded-lg bg-elevated border border-app text-xs tabular-nums focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-muted mb-1">Day (1–20)</label>
+            <input id="inDay" type="number" min="1" max="20" value="1" class="w-full px-2 py-1.5 rounded-lg bg-elevated border border-app text-xs tabular-nums focus:outline-none" />
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+          <input id="inAdjustCash" type="checkbox" class="w-4 h-4 rounded accent-[#00C805]" />
+          <span>Update Buying Power cash automatically</span>
+        </label>
+
+        <button type="submit" id="submitTradeBtn" class="w-full py-3 rounded-full font-bold text-sm accent-bg text-black smooth-card hover:opacity-90 mt-1">
+          Save Holding
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ASSET DETAIL ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
+    <div class="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-app border border-app animate-sheet">
+      <div class="sticky top-0 z-10 bg-app/95 backdrop-blur border-b border-app px-5 py-3 flex items-center justify-between">
+        <button id="closeDetailBtn" class="p-1.5 -ml-1.5 rounded-full hover:bg-surface smooth-card"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+        <span id="detailBotTag" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-purple-500/20 text-purple-400">RS Bot</span>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <div>
+          <p id="dTicker" class="text-xs font-bold tracking-widest uppercase text-muted">TICKER</p>
+          <h2 id="dName" class="text-2xl font-bold mt-0.5">Name</h2>
+          <p id="dPrice" class="text-3xl font-bold tabular-nums mt-1">$0.00</p>
+          <p id="dDelta" class="text-sm font-semibold tabular-nums mt-0.5"></p>
+        </div>
+
+        <div class="relative h-44 w-full select-none">
+          <canvas id="detailChart" class="chart-canvas"></canvas>
+        </div>
+
+        <!-- Inline Quick Price Updater -->
+        <div class="p-3.5 rounded-2xl bg-surface border border-app flex items-center gap-2.5">
+          <div class="flex-1">
+            <label class="block text-[10px] text-muted uppercase tracking-wider mb-1">Update Current Price ($)</label>
+            <input id="dQuickPriceInput" type="number" step="any" min="0.01" class="w-full px-3 py-1.5 rounded-lg bg-elevated border border-app text-sm font-semibold tabular-nums focus:outline-none" />
+          </div>
+          <button id="dQuickPriceSave" class="self-end px-4 py-2 rounded-xl text-xs font-bold accent-bg text-black smooth-card">Update</button>
+        </div>
+
+        <div id="dStatsGrid" class="grid grid-cols-2 gap-3"></div>
+        <div id="dBotBox" class="hidden p-4 rounded-2xl bg-surface border border-purple-500/30 space-y-2"></div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button id="dBuyMoreBtn" class="py-3 rounded-full font-bold text-sm accent-bg text-black smooth-card">Buy More</button>
+          <button id="dSellBtn" class="py-3 rounded-full font-bold text-sm bg-surface border border-app text-app smooth-card">Sell / Close</button>
+        </div>
+        <button id="dDeleteBtn" class="w-full py-2 text-xs text-muted hover:text-[#FF5000] transition">Remove holding</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CASH / BUYING POWER ==================== -->
+  <div id="cashModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade">
+    <div class="w-full max-w-sm rounded-3xl bg-app border border-app p-6 space-y-4 animate-sheet">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold">Buying Power</h2>
+        <button id="closeCashBtn" class="p-1.5 rounded-full hover:bg-surface text-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-muted">Current Cash: <strong id="cashCurLabel" class="text-app tabular-nums">$0.00</strong></p>
+      <input id="cashInput" type="number" step="any" min="0" placeholder="Enter dollar amount" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-app text-base font-semibold tabular-nums focus:outline-none" />
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="cashAddBtn" class="py-2.5 rounded-full font-bold text-xs accent-bg text-black smooth-card">Add Cash</button>
+        <button id="cashSetBtn" class="py-2.5 rounded-full font-bold text-xs bg-surface border border-app text-app smooth-card">Set Exact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-elevated border border-app text-xs font-semibold shadow-2xl flex items-center gap-2 animate-fade">
+    <span id="toastDot" class="w-2 h-2 rounded-full bg-[#00C805]"></span>
+    <span id="toastMsg">Saved</span>
+  </div>
+
+  <script>
+    (() => {
+      // Fresh v2 storage key so pre-loaded v1 demo data is completely cleared
+      const STORAGE_KEY = 'feather_rh_portfolio_v2';
+
+      function emptyState() {
+        return {
+          theme: 'dark',
+          chartStyle: 'line',
+          metricPill: 'price', // 'price' | 'returnAbs' | 'returnPct' | 'equity'
+          timeframe: 'ALL',
+          cash: 0,
+          realizedPnl: 0,
+          targetCashPct: 0,
+          holdings: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return emptyState();
+          const p = JSON.parse(raw);
+          if (!p || !Array.isArray(p.holdings)) return emptyState();
+          return Object.assign(emptyState(), p);
+        } catch (e) {
+          return emptyState();
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let state = loadState();
+      let activeTab = 'home';
+      let tradeMode = 'BUY';
+      let activeDetailId = null;
+      let allocFilter = 'all';
+      let selectedSliceKey = null;
+      let allocSliceGeometry = [];
+
+      const fmtUSD = (n, sign = false) => {
+        const v = Number.isFinite(n) ? n : 0;
+        const s = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (v < 0) return `-$${s}`;
+        if (sign && v > 0) return `+$${s}`;
+        return `$${s}`;
+      };
+      const fmtPct = (n) => `${(Number.isFinite(n) ? n : 0) >= 0 ? '+' : ''}${(Number.isFinite(n) ? n : 0).toFixed(2)}%`;
+      const fmtShares = (s) => s >= 1 ? Number(s).toLocaleString('en-US', { maximumFractionDigits: 4 }) : Number(s).toFixed(4);
+
+      function seededNoise(seed) {
+        const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+        return x - Math.floor(x);
+      }
+
+      function getMetrics() {
+        let equity = 0, cost = 0, dayChange = 0;
+        state.holdings.forEach(h => {
+          equity += h.shares * h.price;
+          cost += h.shares * h.avgCost;
+          dayChange += h.shares * (h.price - (h.prevClose || h.price));
+        });
+        const totalValue = equity + state.cash;
+        const unrealized = equity - cost;
+        const realized = Number(state.realizedPnl) || 0;
+        const totalReturn = unrealized + realized;
+        const retPct = cost > 0 ? (unrealized / cost) * 100 : 0;
+        return { equity, totalValue, cost, dayChange, unrealized, realized, totalReturn, retPct };
+      }
+
+      // Build chart series including FUTURE 1Y based on actual past portfolio performance!
+      function buildChartSeries(tf) {
+        const m = getMetrics();
+        const now = new Date();
+        const isEmpty = m.totalValue <= 0;
+
+        if (tf === 'FUTURE') {
+          const pts = [];
+          const base = m.totalValue;
+          // Use user's actual unrealized return rate (clamped gently between -25% and +45% for sensible display)
+          const annualRate = m.cost > 0 ? Math.max(-0.25, Math.min(0.45, m.unrealized / m.cost)) : 0;
+          const n = 48;
+          for (let i = 0; i < n; i++) {
+            const t = i / (n - 1);
+            const expected = base * Math.pow(1 + annualRate, t);
+            const spread = base * 0.14 * Math.sqrt(t);
+            const d = new Date(now);
+            d.setDate(d.getDate() + Math.round(t * 365));
+            pts.push({
+              y: isEmpty ? 0 : Math.max(0, expected),
+              low: isEmpty ? 0 : Math.max(0, expected - spread),
+              high: isEmpty ? 0 : expected + spread,
+              label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            });
+          }
+          return { series: pts, baseline: base, labelText: `1Y projection (${fmtPct(annualRate * 100)} pace)`, isFuture: true };
+        }
+
+        const n = 48;
+        let start = m.cost > 0 ? m.cost + state.cash : m.totalValue;
+        let labelText = 'All time';
+        let seed = 17;
+
+        if (tf === '1D') { start = m.totalValue - m.dayChange; labelText = 'Today'; seed = 11; }
+        else if (tf === '1W') { start = m.totalValue - m.unrealized * 0.2; labelText = 'Past week (est.)'; seed = 23; }
+        else if (tf === '1M') { start = m.totalValue - m.unrealized * 0.45; labelText = 'Past month (est.)'; seed = 31; }
+        else if (tf === '3M') { start = m.totalValue - m.unrealized * 0.65; labelText = 'Past 3 months (est.)'; seed = 43; }
+        else if (tf === 'YTD') { start = m.totalValue - m.unrealized * 0.8; labelText = 'Year to date (est.)'; seed = 59; }
+        else if (tf === '1Y') { start = m.totalValue - m.unrealized * 0.9; labelText = 'Past year (est.)'; seed = 71; }
+
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const t = i / (n - 1);
+          let val = 0;
+          if (!isEmpty) {
+            const diff = m.totalValue - start;
+            const wave = (Math.sin(t * Math.PI * 3 + seed) * 0.18 + (seededNoise(seed + i * 1.9) - 0.5) * 0.16) * Math.sin(t * Math.PI);
+            val = i === 0 ? start : (i === n - 1 ? m.totalValue : Math.max(0, start + diff * t + Math.abs(diff) * wave));
+          }
+          const d = new Date(now);
+          const daysBack = tf === '1D' ? 0 : (tf === '1W' ? 7 : tf === '1M' ? 30 : tf === '3M' ? 90 : 365);
+          d.setDate(d.getDate() - Math.round((1 - t) * daysBack));
+          pts.push({
+            y: val,
+            label: tf === '1D' ? `${i === n - 1 ? 'Now' : 'Intraday'}` : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+          });
+        }
+        return { series: pts, baseline: start, labelText, isFuture: false };
+      }
+
+      function applyAccent(isPos) {
+        const r = document.documentElement;
+        r.style.setProperty('--accent', isPos ? '#00C805' : '#FF5000');
+        r.style.setProperty('--accent-soft', isPos ? 'rgba(0,200,5,0.14)' : 'rgba(255,80,0,0.14)');
+        r.style.setProperty('--accent-glow', isPos ? 'rgba(0,200,5,0.42)' : 'rgba(255,80,0,0.42)');
+      }
+
+      function toast(msg, type = 'ok') {
+        const el = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        document.getElementById('toastDot').style.background = type === 'err' ? '#FF5000' : (type === 'purple' ? '#B066FF' : '#00C805');
+        el.classList.remove('hidden');
+        clearTimeout(window.__t);
+        window.__t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function applyTheme() {
+        const html = document.documentElement;
+        const meta = document.getElementById('metaThemeColor');
+        if (state.theme === 'light') {
+          html.classList.remove('dark'); html.classList.add('light');
+          if (meta) meta.setAttribute('content', '#FFFFFF');
+        } else {
+          html.classList.add('dark'); html.classList.remove('light');
+          if (meta) meta.setAttribute('content', '#000000');
+        }
+        redrawVisibleCharts();
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.tab-view').forEach(v => { v.classList.add('hidden'); v.classList.remove('tab-enter'); });
+        const target = document.getElementById(`tab-${tab}`);
+        target.classList.remove('hidden');
+        void target.offsetWidth;
+        target.classList.add('tab-enter');
+
+        document.querySelectorAll('#desktopNav .nav-btn').forEach(b => {
+          const act = b.dataset.tab === tab;
+          b.className = act
+            ? 'nav-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-elevated text-app border border-app shadow-sm transition-all duration-200'
+            : 'nav-btn px-4 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-app transition-all duration-200';
+        });
+        document.querySelectorAll('.mob-nav-btn').forEach(b => {
+          b.style.color = b.dataset.tab === tab ? 'var(--accent)' : 'var(--text-muted)';
+        });
+
+        renderAll();
+      }
+
+      // ==================== SMOOTH HIGH-DPI CHART ====================
+      function drawLineCanvas(canvas, series, baseline, opts = {}) {
+        if (!canvas || !series.length) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const W = rect.width, H = rect.height;
+        const padY = 18;
+        const plotH = H - padY * 2;
+        const isDark = state.theme !== 'light';
+        const hi = typeof opts.hoverIdx === 'number' ? opts.hoverIdx : null;
+        const activeVal = hi !== null ? series[hi].y : series[series.length - 1].y;
+        const isPos = activeVal >= baseline;
+        const color = opts.isFuture ? '#B066FF' : (isPos ? '#00C805' : '#FF5000');
+
+        let vals = series.map(p => p.y).concat([baseline]);
+        if (opts.isFuture) series.forEach(p => { vals.push(p.low, p.high); });
+        let minY = Math.min(...vals), maxY = Math.max(...vals);
+        if (minY === maxY) { minY -= 1; maxY += 1; }
+        const span = maxY - minY;
+        minY -= span * 0.08; maxY += span * 0.08;
+
+        const toX = i => (i / Math.max(1, series.length - 1)) * (W - 8) + 4;
+        const toY = v => padY + (1 - (v - minY) / (maxY - minY)) * plotH;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Dotted baseline
+        ctx.save();
+        ctx.setLineDash([2, 4]);
+        ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(11,13,15,0.2)';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(0, toY(baseline));
+        ctx.lineTo(W, toY(baseline));
+        ctx.stroke();
+        ctx.restore();
+
+        // Future 1Y confidence cone
+        if (opts.isFuture) {
+          ctx.save();
+          ctx.beginPath();
+          series.forEach((p, i) => { if (i === 0) ctx.moveTo(toX(i), toY(p.high)); else ctx.lineTo(toX(i), toY(p.high)); });
+          for (let i = series.length - 1; i >= 0; i--) ctx.lineTo(toX(i), toY(series[i].low));
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(176, 102, 255, 0.14)';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (opts.style === 'candle' && !opts.isFuture) {
+          const step = Math.max(1, Math.floor(series.length / 22));
+          const bw = Math.max(3, (W / (series.length / step)) * 0.54);
+          for (let i = 0; i < series.length - 1; i += step) {
+            const sl = series.slice(i, Math.min(series.length, i + step + 1));
+            const o = sl[0].y, c = sl[sl.length - 1].y;
+            const h = Math.max(...sl.map(p => p.y));
+            const l = Math.min(...sl.map(p => p.y));
+            const cx = toX(i + Math.floor(sl.length / 2));
+            ctx.strokeStyle = ctx.fillStyle = c >= o ? '#00C805' : '#FF5000';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(cx, toY(h)); ctx.lineTo(cx, toY(l)); ctx.stroke();
+            ctx.fillRect(cx - bw / 2, toY(Math.max(o, c)), bw, Math.max(2, Math.abs(toY(o) - toY(c))));
+          }
+          return;
+        }
+
+        const endIdx = hi !== null ? hi : series.length - 1;
+
+        // Soft fill gradient
+        if (isDark && !opts.isFuture) {
+          ctx.save();
+          const grad = ctx.createLinearGradient(0, padY, 0, H);
+          grad.addColorStop(0, isPos ? 'rgba(0,200,5,0.14)' : 'rgba(255,80,0,0.14)');
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.beginPath();
+          ctx.moveTo(toX(0), H);
+          for (let i = 0; i <= endIdx; i++) ctx.lineTo(toX(i), toY(series[i].y));
+          ctx.lineTo(toX(endIdx), H);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Faded tail while scrubbing
+        if (hi !== null && hi < series.length - 1) {
+          ctx.save();
+          ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.14)';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          for (let i = hi; i < series.length; i++) {
+            if (i === hi) ctx.moveTo(toX(i), toY(series[i].y));
+            else ctx.lineTo(toX(i), toY(series[i].y));
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Active glowing path
+        ctx.save();
+        if (opts.isFuture) ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.4;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        if (isDark) { ctx.shadowColor = color; ctx.shadowBlur = 10; }
+        ctx.beginPath();
+        for (let i = 0; i <= endIdx; i++) {
+          if (i === 0) ctx.moveTo(toX(i), toY(series[i].y));
+          else ctx.lineTo(toX(i), toY(series[i].y));
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Scrubber hairline
+        const dx = toX(endIdx), dy = toY(series[endIdx].y);
+        if (hi !== null) {
+          ctx.save();
+          ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.2)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(dx, 0); ctx.lineTo(dx, H); ctx.stroke();
+          ctx.restore();
+        }
+
+        // Glowing endpoint dot
+        ctx.save();
+        ctx.fillStyle = color;
+        if (isDark) { ctx.shadowColor = color; ctx.shadowBlur = 14; }
+        ctx.beginPath(); ctx.arc(dx, dy, hi !== null ? 5 : 4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      let mainChartData = { series: [], baseline: 0, labelText: '', isFuture: false };
+      function renderHero(hoverIdx = null) {
+        if (hoverIdx === null) mainChartData = buildChartSeries(state.timeframe);
+        const { series, baseline, labelText, isFuture } = mainChartData;
+        const m = getMetrics();
+        const pt = hoverIdx !== null ? series[hoverIdx] : series[series.length - 1];
+        const delta = pt.y - baseline;
+        const pct = baseline > 0 ? (delta / baseline) * 100 : 0;
+        const isPos = delta >= 0;
+
+        applyAccent(isFuture ? true : isPos);
+
+        document.getElementById('heroBalance').textContent = fmtUSD(pt.y);
+        const dEl = document.getElementById('heroDelta');
+        dEl.textContent = `${isPos ? '▲' : '▼'} ${fmtUSD(Math.abs(delta))} (${fmtPct(pct)})`;
+        dEl.style.color = isFuture ? '#B066FF' : (isPos ? '#00C805' : '#FF5000');
+        document.getElementById('heroSubLabel').textContent = hoverIdx !== null ? pt.label : labelText;
+        document.getElementById('futureBadge').classList.toggle('hidden', !isFuture);
+        document.getElementById('chartEmptyHint').classList.toggle('hidden', m.totalValue > 0);
+        document.getElementById('buyingPowerVal').textContent = fmtUSD(state.cash);
+
+        const badge = document.getElementById('scrubBadge');
+        if (hoverIdx !== null) { badge.textContent = pt.label; badge.classList.remove('hidden'); }
+        else badge.classList.add('hidden');
+
+        document.querySelectorAll('#timeframeBar .tf-btn').forEach(b => {
+          const act = b.dataset.tf === state.timeframe;
+          const isFutBtn = b.dataset.tf === 'FUTURE';
+          if (act) {
+            b.style.backgroundColor = isFutBtn ? '#B066FF' : 'var(--accent)';
+            b.style.color = '#000000';
+            b.style.borderColor = 'transparent';
+          } else {
+            b.style.backgroundColor = 'transparent';
+            b.style.color = isFutBtn ? '#B066FF' : 'var(--accent)';
+            b.style.borderColor = isFutBtn ? 'rgba(176,102,255,0.35)' : 'var(--border)';
+          }
+        });
+
+        drawLineCanvas(document.getElementById('mainChart'), series, baseline, {
+          hoverIdx,
+          isFuture,
+          style: state.chartStyle
+        });
+      }
+
+      function makeSparkline(seed, isPos) {
+        const w = 68, h = 26;
+        const pts = Array.from({ length: 14 }, (_, i) => {
+          const t = i / 13;
+          return (isPos ? t * 0.5 : -t * 0.5) + (seededNoise(seed + i * 2.1) - 0.5) * 0.4;
+        });
+        const min = Math.min(...pts), max = Math.max(...pts), span = Math.max(0.1, max - min);
+        const coords = pts.map((v, i) => `${((i / 13) * w).toFixed(1)},${(h - 3 - ((v - min) / span) * (h - 6)).toFixed(1)}`).join(' ');
+        const col = isPos ? '#00C805' : '#FF5000';
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="shrink-0">
+          <polyline fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" points="${coords}"/>
+        </svg>`;
+      }
+
+      // ==================== RENDER HOME ====================
+      function renderHome() {
+        renderHero();
+        const m = getMetrics();
+        const setS = (id, v, extra = '') => {
+          const el = document.getElementById(id);
+          el.textContent = `${fmtUSD(v, true)}${extra}`;
+          el.style.color = v > 0 ? '#00C805' : (v < 0 ? '#FF5000' : 'var(--text)');
+        };
+        document.getElementById('sideCost').textContent = fmtUSD(m.cost);
+        setS('sideUnrealized', m.unrealized);
+        setS('sideRealized', m.realized);
+        setS('sideTotalRet', m.totalReturn, ` (${fmtPct(m.retPct)})`);
+
+        const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+        const sortBy = document.getElementById('sortSelect').value;
+        let list = state.holdings.filter(h => !q || h.ticker.toLowerCase().includes(q) || (h.name || '').toLowerCase().includes(q));
+        list.sort((a, b) => {
+          if (sortBy === 'ticker') return a.ticker.localeCompare(b.ticker);
+          if (sortBy === 'returnPct') return ((b.price - b.avgCost) / (b.avgCost || 1)) - ((a.price - a.avgCost) / (a.avgCost || 1));
+          if (sortBy === 'returnAbs') return (b.shares * (b.price - b.avgCost)) - (a.shares * (a.avgCost ? a.avgCost : b.price));
+          return (b.shares * b.price) - (a.shares * a.price);
+        });
+
+        document.getElementById('holdingsCount').textContent = state.holdings.length;
+        document.getElementById('holdingsToolbar').classList.toggle('hidden', state.holdings.length === 0);
+        const pillNames = { price: 'Price', returnAbs: 'Return $', returnPct: 'Return %', equity: 'Equity' };
+        document.getElementById('pillToggleBtn').textContent = pillNames[state.metricPill];
+
+        const wrap = document.getElementById('holdingsList');
+        if (!state.holdings.length) {
+          wrap.innerHTML = `<div class="p-8 rounded-3xl bg-surface border border-dashed border-app text-center space-y-3">
+            <div class="w-11 h-11 rounded-full bg-elevated border border-app flex items-center justify-center mx-auto text-muted">
+              <i data-lucide="plus" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold">Your portfolio is empty</p>
+              <p class="text-xs text-muted mt-0.5">Add your first stock or RS Bot swing trade to start tracking P&amp;L.</p>
+            </div>
+            <button id="emptyAddBtn" class="px-5 py-2.5 rounded-full text-xs font-bold accent-bg text-black smooth-card">
+              Add First Holding
+            </button>
+          </div>`;
+          document.getElementById('emptyAddBtn')?.addEventListener('click', () => openAddModal('BUY'));
+        } else if (!list.length) {
+          wrap.innerHTML = `<p class="py-8 text-center text-xs text-muted">No matching tickers.</p>`;
+        } else {
+          wrap.innerHTML = `<div class="divide-y divide-[var(--border)] border-t border-b border-app">` +
+            list.map((h, i) => {
+              const mv = h.shares * h.price;
+              const retAbs = (h.price - h.avgCost) * h.shares;
+              const retPct = h.avgCost > 0 ? ((h.price - h.avgCost) / h.avgCost) * 100 : 0;
+              const isPos = retAbs >= 0;
+              const bg = isPos ? '#00C805' : '#FF5000';
+              let pill = fmtUSD(h.price);
+              if (state.metricPill === 'returnAbs') pill = fmtUSD(retAbs, true);
+              else if (state.metricPill === 'returnPct') pill = fmtPct(retPct);
+              else if (state.metricPill === 'equity') pill = fmtUSD(mv);
+
+              return `<button data-hid="${h.id}" class="holding-row w-full py-3.5 px-2 hover:bg-surface/60 smooth-card flex items-center justify-between gap-3 text-left">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-bold text-sm">${h.ticker}</span>
+                    ${h.source === 'rs-bot' ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400">RS</span>' : ''}
+                  </div>
+                  <p class="text-xs text-muted truncate">${fmtShares(h.shares)} sh · Avg ${fmtUSD(h.avgCost)}</p>
+                </div>
+                <div class="hidden sm:block">${makeSparkline(h.ticker.charCodeAt(0) + i * 5, isPos)}</div>
+                <span class="shrink-0 inline-flex items-center justify-center min-w-[82px] px-3 py-1.5 rounded-md text-xs font-bold tabular-nums text-black" style="background:${bg}">${pill}</span>
+              </button>`;
+            }).join('') + `</div>`;
+          wrap.querySelectorAll('.holding-row').forEach(b => b.addEventListener('click', () => openDetail(b.dataset.hid)));
+        }
+
+        // Sidebar RS Bot preview
+        const bots = state.holdings.filter(h => h.source === 'rs-bot');
+        const sb = document.getElementById('sideBotPreview');
+        if (!bots.length) {
+          sb.innerHTML = `<p class="text-xs text-muted">No open RS Bot swings yet.</p>`;
+        } else {
+          sb.innerHTML = bots.slice(0, 3).map(h => {
+            const ret = h.avgCost > 0 ? ((h.price - h.avgCost) / h.avgCost) * 100 : 0;
+            return `<button data-open="${h.id}" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-elevated border border-app smooth-card text-left">
+              <div>
+                <p class="text-xs font-bold">${h.ticker} <span class="text-muted font-normal">Day ${h.daysHeld || 1}/20</span></p>
+                <p class="text-[11px] text-muted tabular-nums">Stop ${h.stopLoss ? fmtUSD(h.stopLoss) : '—'}</p>
+              </div>
+              <span class="text-xs font-bold tabular-nums" style="color:${ret >= 0 ? '#00C805' : '#FF5000'}">${fmtPct(ret)}</span>
+            </button>`;
+          }).join('');
+          sb.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openDetail(el.dataset.open)));
+        }
+      }
+
+      // ==================== RENDER RS BOT TAB ====================
+      function renderBot() {
+        const bots = state.holdings.filter(h => h.source === 'rs-bot');
+        const cap = bots.reduce((a, h) => a + h.shares * h.price, 0);
+        const pnl = bots.reduce((a, h) => a + h.shares * (h.price - h.avgCost), 0);
+        let closest = '—', minD = Infinity;
+        bots.forEach(h => {
+          if (h.stopLoss > 0 && h.price > 0) {
+            const d = ((h.price - h.stopLoss) / h.price) * 100;
+            if (d < minD) { minD = d; closest = `${h.ticker} (${d.toFixed(1)}%)`; }
+          }
+        });
+
+        document.getElementById('botKpiOpen').textContent = bots.length;
+        document.getElementById('botKpiCapital').textContent = fmtUSD(cap);
+        const pe = document.getElementById('botKpiPnl');
+        pe.textContent = fmtUSD(pnl, true);
+        pe.style.color = pnl > 0 ? '#00C805' : (pnl < 0 ? '#FF5000' : 'var(--text)');
+        document.getElementById('botKpiClosest').textContent = closest;
+
+        const grid = document.getElementById('botGrid');
+        if (!bots.length) {
+          grid.innerHTML = `<div class="col-span-full p-10 rounded-3xl bg-surface border border-dashed border-app text-center space-y-3">
+            <p class="text-sm font-bold">No open RS Bot trades</p>
+            <p class="text-xs text-muted">Tag any stock as an RS Bot swing trade to track its 2.0× ATR stop and 20-day timer.</p>
+            <button id="emptyBotAdd" class="px-5 py-2.5 rounded-full text-xs font-bold accent-bg text-black smooth-card">Add RS Bot Trade</button>
+          </div>`;
+          document.getElementById('emptyBotAdd')?.addEventListener('click', () => openAddModal('BUY', null, true));
+          return;
+        }
+
+        grid.innerHTML = bots.map(h => {
+          const retAbs = (h.price - h.avgCost) * h.shares;
+          const retPct = h.avgCost > 0 ? ((h.price - h.avgCost) / h.avgCost) * 100 : 0;
+          const dist = h.stopLoss > 0 ? ((h.price - h.stopLoss) / h.price) * 100 : null;
+          const days = Math.min(20, h.daysHeld || 1);
+          const warn = dist !== null && dist < 3.5;
+
+          return `<div class="p-5 rounded-2xl bg-surface border border-app space-y-4">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-lg font-bold">${h.ticker}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300">RS BOT</span>
+                </div>
+                <p class="text-xs text-muted">${fmtShares(h.shares)} sh · Entry ${fmtUSD(h.avgCost)}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-base font-bold tabular-nums">${fmtUSD(h.price)}</p>
+                <p class="text-xs font-bold tabular-nums" style="color:${retAbs >= 0 ? '#00C805' : '#FF5000'}">${fmtUSD(retAbs, true)} (${fmtPct(retPct)})</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-elevated border border-app flex justify-between text-xs">
+              <div><p class="text-[10px] text-muted uppercase">2.0× ATR Stop</p><p class="font-bold tabular-nums mt-0.5 ${warn ? 'text-[#FF5000]' : ''}">${h.stopLoss > 0 ? fmtUSD(h.stopLoss) : '—'}</p></div>
+              <div class="text-right"><p class="text-[10px] text-muted uppercase">Buffer</p><p class="font-bold tabular-nums mt-0.5 ${warn ? 'text-[#FF5000]' : 'text-[#00C805]'}">${dist !== null ? dist.toFixed(2) + '%' : '—'}</p></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px]"><span class="text-muted">Hold Timer</span><span class="font-semibold tabular-nums">Day ${days} / 20</span></div>
+              <div class="h-1.5 rounded-full bg-elevated overflow-hidden"><div class="h-full rounded-full ${days >= 17 ? 'bg-[#FF5000]' : 'bg-purple-400'}" style="width:${(days/20)*100}%"></div></div>
+            </div>
+            <div class="flex gap-2">
+              <button data-bd="${h.id}" class="flex-1 py-2 rounded-full text-xs font-semibold bg-elevated border border-app smooth-card">Edit Price</button>
+              <button data-bc="${h.id}" class="flex-1 py-2 rounded-full text-xs font-semibold bg-[#FF5000]/15 text-[#FF5000] smooth-card">Close</button>
+            </div>
+          </div>`;
+        }).join('');
+        grid.querySelectorAll('[data-bd]').forEach(b => b.addEventListener('click', () => openDetail(b.dataset.bd)));
+        grid.querySelectorAll('[data-bc]').forEach(b => b.addEventListener('click', () => openAddModal('SELL', state.holdings.find(x => x.id === b.dataset.bc))));
+      }
+
+      // ==================== RENDER FUNCTIONAL ALLOCATION ====================
+      function renderAnalytics() {
+        document.querySelectorAll('#allocFilterBar .af-btn').forEach(b => {
+          const act = b.dataset.af === allocFilter;
+          b.className = act
+            ? 'af-btn px-3 py-1 rounded-full text-xs font-semibold accent-bg text-black transition'
+            : 'af-btn px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-app transition';
+        });
+
+        let filtered = state.holdings.filter(h => allocFilter === 'all' ? true : h.source === allocFilter);
+        let slices = filtered.map(h => ({
+          key: h.id, label: h.ticker, value: h.shares * h.price, isHolding: true, h,
+          targetPct: Number(h.targetPct) || 0
+        }));
+        if (allocFilter === 'all' && state.cash > 0) {
+          slices.push({ key: 'CASH', label: 'CASH', value: state.cash, isHolding: false, targetPct: Number(state.targetCashPct) || 0 });
+        }
+        slices.sort((a, b) => b.value - a.value);
+
+        const total = slices.reduce((a, s) => a + s.value, 0);
+        const palette = ['#00C805', '#34d399', '#B066FF', '#a78bfa', '#e4e4e7', '#a1a1aa', '#71717a', '#52525b'];
+
+        // Draw Interactive Donut
+        const canvas = document.getElementById('allocCanvas');
+        const rect = canvas.parentElement.getBoundingClientRect();
+        allocSliceGeometry = [];
+        if (rect.width > 10) {
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          const ctx = canvas.getContext('2d');
+          ctx.scale(dpr, dpr);
+          const cx = rect.width / 2, cy = rect.height / 2, r = Math.min(cx, cy) - 20;
+          ctx.clearRect(0, 0, rect.width, rect.height);
+
+          if (total <= 0) {
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = state.theme === 'light' ? '#E5E8EC' : '#1F2329';
+            ctx.lineWidth = 22; ctx.stroke();
+          } else {
+            let start = -Math.PI / 2;
+            slices.forEach((s, i) => {
+              const ang = (s.value / total) * Math.PI * 2;
+              const isSel = selectedSliceKey === s.key;
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(cx, cy, r, start + 0.015, start + ang - 0.015);
+              ctx.strokeStyle = palette[i % palette.length];
+              ctx.lineWidth = isSel ? 28 : 22;
+              if (isSel || (i < 2 && state.theme !== 'light')) {
+                ctx.shadowColor = palette[i % palette.length];
+                ctx.shadowBlur = isSel ? 18 : 10;
+              }
+              ctx.stroke();
+              ctx.restore();
+              allocSliceGeometry.push({ key: s.key, start, end: start + ang, slice: s });
+              start += ang;
+            });
+          }
+        }
+
+        const sel = slices.find(s => s.key === selectedSliceKey);
+        if (sel && total > 0) {
+          document.getElementById('allocCenterTitle').textContent = sel.label;
+          document.getElementById('allocCenterVal').textContent = fmtUSD(sel.value);
+          document.getElementById('allocCenterSub').textContent = `${((sel.value / total) * 100).toFixed(1)}% weight`;
+          document.getElementById('allocSelectedAction').classList.toggle('hidden', !sel.isHolding);
+        } else {
+          document.getElementById('allocCenterTitle').textContent = allocFilter === 'all' ? 'Total Equity' : (allocFilter === 'rs-bot' ? 'RS Bot Value' : 'Core Value');
+          document.getElementById('allocCenterVal').textContent = fmtUSD(total);
+          document.getElementById('allocCenterSub').textContent = `${slices.length} ${slices.length === 1 ? 'asset' : 'assets'}`;
+          document.getElementById('allocSelectedAction').classList.add('hidden');
+        }
+
+        // Rebalancer List
+        const sumTarget = slices.reduce((a, s) => a + s.targetPct, 0);
+        const sumBadge = document.getElementById('targetSumBadge');
+        sumBadge.textContent = `Target: ${sumTarget.toFixed(0)}%`;
+        sumBadge.style.color = Math.abs(sumTarget - 100) < 0.5 ? '#00C805' : (sumTarget > 100 ? '#FF5000' : 'var(--text-muted)');
+
+        const reb = document.getElementById('rebalanceList');
+        if (!slices.length) {
+          reb.innerHTML = `<p class="py-8 text-center text-xs text-muted">Add holdings to set target weights and calculate rebalancing trades.</p>`;
+        } else {
+          reb.innerHTML = slices.map((s, i) => {
+            const curPct = total > 0 ? (s.value / total) * 100 : 0;
+            const targetVal = (s.targetPct / 100) * total;
+            const diff = targetVal - s.value;
+            const actionText = s.targetPct > 0
+              ? (Math.abs(diff) < 5 ? 'On target' : `${diff > 0 ? 'Buy ' : 'Sell '}${fmtUSD(Math.abs(diff))}`)
+              : 'Set target';
+            const actionCol = s.targetPct > 0 ? (diff > 5 ? '#00C805' : (diff < -5 ? '#FF5000' : 'var(--text-muted)')) : 'var(--text-muted)';
+
+            return `<div class="p-3 rounded-2xl bg-elevated border border-app flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+              <button data-sel="${s.key}" class="flex items-center gap-2.5 text-left min-w-[110px]">
+                <span class="w-3 h-3 rounded-sm shrink-0" style="background:${palette[i % palette.length]}"></span>
+                <div>
+                  <p class="text-xs font-bold">${s.label}</p>
+                  <p class="text-[11px] text-muted tabular-nums">${fmtUSD(s.value)} · ${curPct.toFixed(1)}%</p>
+                </div>
+              </button>
+              <div class="flex items-center gap-2">
+                <label class="text-[10px] text-muted">Target %</label>
+                <input data-tkey="${s.key}" type="number" min="0" max="100" step="1" value="${s.targetPct || ''}" placeholder="0" class="target-input w-16 px-2 py-1 rounded-lg bg-surface border border-app text-xs font-bold tabular-nums text-right focus:outline-none" />
+              </div>
+              <span class="text-xs font-bold tabular-nums min-w-[96px] text-right" style="color:${actionCol}">${actionText}</span>
+            </div>`;
+          }).join('');
+
+          reb.querySelectorAll('[data-sel]').forEach(b => b.addEventListener('click', () => {
+            selectedSliceKey = selectedSliceKey === b.dataset.sel ? null : b.dataset.sel;
+            renderAnalytics();
+          }));
+          reb.querySelectorAll('.target-input').forEach(inp => inp.addEventListener('input', () => {
+            const val = Math.max(0, Math.min(100, parseFloat(inp.value) || 0));
+            if (inp.dataset.tkey === 'CASH') state.targetCashPct = val;
+            else {
+              const h = state.holdings.find(x => x.id === inp.dataset.tkey);
+              if (h) h.targetPct = val;
+            }
+            saveState();
+            renderAnalytics();
+          }));
+        }
+
+        // Winners & Losers
+        const ranked = filtered.map(h => ({
+          ticker: h.ticker,
+          retPct: h.avgCost > 0 ? ((h.price - h.avgCost) / h.avgCost) * 100 : 0,
+          retAbs: (h.price - h.avgCost) * h.shares
+        })).sort((a, b) => b.retPct - a.retPct);
+
+        const rBox = (arr, col) => arr.length ? arr.map(x => `<div class="flex justify-between p-2.5 rounded-xl bg-elevated border border-app text-xs">
+          <span class="font-bold">${x.ticker}</span>
+          <span class="font-bold tabular-nums" style="color:${col}">${fmtPct(x.retPct)} (${fmtUSD(x.retAbs, true)})</span>
+        </div>`).join('') : `<p class="text-xs text-muted">None yet.</p>`;
+
+        document.getElementById('winnersList').innerHTML = rBox(ranked.filter(x => x.retPct >= 0).slice(0, 4), '#00C805');
+        document.getElementById('losersList').innerHTML = rBox(ranked.filter(x => x.retPct < 0).reverse().slice(0, 4), '#FF5000');
+      }
+
+      // ==================== MODALS ====================
+      function openAddModal(mode = 'BUY', h = null, botPreset = false) {
+        tradeMode = mode;
+        document.getElementById('addModal').classList.remove('hidden');
+        document.getElementById('inTicker').value = h ? h.ticker : '';
+        document.getElementById('inName').value = h ? (h.name || '') : '';
+        document.getElementById('inShares').value = h && mode === 'SELL' ? h.shares : '';
+        document.getElementById('inBuyPrice').value = h ? h.price : '';
+        document.getElementById('inCurPrice').value = h ? h.price : '';
+        document.getElementById('inIsBot').checked = botPreset || (h && h.source === 'rs-bot');
+        document.getElementById('botExtraFields').classList.toggle('hidden', !document.getElementById('inIsBot').checked);
+        document.getElementById('inAtr').value = h?.atr || '';
+        document.getElementById('inStop').value = h?.stopLoss || '';
+        document.getElementById('inDay').value = h?.daysHeld || 1;
+        updateTradeModeUI();
+        updateOrderEst();
+      }
+
+      function updateTradeModeUI() {
+        const buy = tradeMode === 'BUY';
+        document.getElementById('addModalTitle').textContent = buy ? 'Add / Buy Holding' : 'Sell / Close Position';
+        document.getElementById('inEntryLabel').textContent = buy ? 'Buy Price *' : 'Sell Price *';
+        document.getElementById('modeBuyBtn').className = buy ? 'py-1.5 rounded-full text-xs font-bold bg-[#00C805] text-black' : 'py-1.5 rounded-full text-xs font-bold text-muted';
+        document.getElementById('modeSellBtn').className = !buy ? 'py-1.5 rounded-full text-xs font-bold bg-[#FF5000] text-black' : 'py-1.5 rounded-full text-xs font-bold text-muted';
+        const btn = document.getElementById('submitTradeBtn');
+        btn.textContent = buy ? 'Save Holding' : 'Confirm Sale';
+        btn.style.backgroundColor = buy ? '#00C805' : '#FF5000';
+      }
+
+      function updateOrderEst() {
+        const sh = parseFloat(document.getElementById('inShares').value) || 0;
+        const pr = parseFloat(document.getElementById('inBuyPrice').value) || 0;
+        document.getElementById('inOrderEst').textContent = fmtUSD(sh * pr);
+      }
+
+      function openDetail(id) {
+        const h = state.holdings.find(x => x.id === id);
+        if (!h) return;
+        activeDetailId = id;
+        document.getElementById('detailModal').classList.remove('hidden');
+        document.getElementById('dTicker').textContent = h.ticker;
+        document.getElementById('dName').textContent = h.name || h.ticker;
+        document.getElementById('dPrice').textContent = fmtUSD(h.price);
+        document.getElementById('dQuickPriceInput').value = h.price;
+        document.getElementById('detailBotTag').classList.toggle('hidden', h.source !== 'rs-bot');
+
+        const mv = h.shares * h.price;
+        const retAbs = (h.price - h.avgCost) * h.shares;
+        const retPct = h.avgCost > 0 ? ((h.price - h.avgCost) / h.avgCost) * 100 : 0;
+        const dEl = document.getElementById('dDelta');
+        dEl.textContent = `${retAbs >= 0 ? '▲' : '▼'} ${fmtUSD(Math.abs(retAbs))} (${fmtPct(retPct)}) Total Return`;
+        dEl.style.color = retAbs >= 0 ? '#00C805' : '#FF5000';
+
+        const series = Array.from({ length: 30 }, (_, i) => {
+          const t = i / 29;
+          const wave = (seededNoise(h.ticker.charCodeAt(0) + i * 2) - 0.5) * 0.14 * Math.sin(t * Math.PI);
+          return { y: i === 0 ? h.avgCost : (i === 29 ? h.price : h.avgCost + (h.price - h.avgCost) * t + h.price * wave), label: '' };
+        });
+        drawLineCanvas(document.getElementById('detailChart'), series, h.avgCost, {});
+
+        const m = getMetrics();
+        const div = m.totalValue > 0 ? (mv / m.totalValue) * 100 : 0;
+        document.getElementById('dStatsGrid').innerHTML = `
+          <div class="p-3 rounded-xl bg-surface border border-app"><p class="text-[11px] text-muted">Shares</p><p class="text-sm font-bold tabular-nums mt-0.5">${fmtShares(h.shares)}</p></div>
+          <div class="p-3 rounded-xl bg-surface border border-app"><p class="text-[11px] text-muted">Market Value</p><p class="text-sm font-bold tabular-nums mt-0.5">${fmtUSD(mv)}</p></div>
+          <div class="p-3 rounded-xl bg-surface border border-app"><p class="text-[11px] text-muted">Avg Cost</p><p class="text-sm font-bold tabular-nums mt-0.5">${fmtUSD(h.avgCost)}</p></div>
+          <div class="p-3 rounded-xl bg-surface border border-app"><p class="text-[11px] text-muted">Portfolio Weight</p><p class="text-sm font-bold tabular-nums mt-0.5">${div.toFixed(1)}%</p></div>
+        `;
+
+        const bb = document.getElementById('dBotBox');
+        if (h.source === 'rs-bot') {
+          bb.classList.remove('hidden');
+          const dist = h.stopLoss > 0 ? (((h.price - h.stopLoss) / h.price) * 100).toFixed(2) + '%' : '—';
+          bb.innerHTML = `<div class="flex justify-between text-xs font-bold text-purple-400"><span>RS Bot Swing</span><span>Day ${h.daysHeld || 1} / 20</span></div>
+            <div class="grid grid-cols-2 gap-2 text-xs"><div><p class="text-muted text-[10px]">2.0× ATR Stop</p><p class="font-bold tabular-nums">${h.stopLoss > 0 ? fmtUSD(h.stopLoss) : '—'}</p></div>
+            <div><p class="text-muted text-[10px]">Buffer to Stop</p><p class="font-bold tabular-nums text-[#00C805]">${dist}</p></div></div>`;
+        } else bb.classList.add('hidden');
+      }
+
+      function redrawVisibleCharts() {
+        if (activeTab === 'home') renderHero();
+        if (activeTab === 'analytics') renderAnalytics();
+      }
+
+      function renderAll() {
+        renderHome();
+        if (activeTab === 'bot') renderBot();
+        if (activeTab === 'analytics') renderAnalytics();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // ==================== EVENTS ====================
+      document.getElementById('brandBtn').addEventListener('click', () => switchTab('home'));
+      document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState(); applyTheme();
+      });
+
+      document.getElementById('chartStyleBtn').addEventListener('click', () => {
+        state.chartStyle = state.chartStyle === 'line' ? 'candle' : 'line';
+        saveState(); renderHero();
+      });
+
+      document.querySelectorAll('#timeframeBar .tf-btn').forEach(b => {
+        b.addEventListener('click', () => { state.timeframe = b.dataset.tf; saveState(); renderHero(); });
+      });
+
+      // Smooth pointer scrubbing on main chart
+      const mc = document.getElementById('mainChart');
+      const getScrubIdx = (clientX) => {
+        const rect = mc.getBoundingClientRect();
+        return Math.round(Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) * (mainChartData.series.length - 1));
+      };
+      mc.addEventListener('pointermove', e => { if (mainChartData.series.length) renderHero(getScrubIdx(e.clientX)); });
+      mc.addEventListener('pointerdown', e => { mc.setPointerCapture?.(e.pointerId); if (mainChartData.series.length) renderHero(getScrubIdx(e.clientX)); });
+      mc.addEventListener('pointerup', () => renderHero(null));
+      mc.addEventListener('pointerleave', () => renderHero(null));
+
+      // Donut slice hit testing
+      document.getElementById('allocCanvas').addEventListener('click', e => {
+        const c = e.currentTarget;
+        const rect = c.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        let ang = Math.atan2(y, x);
+        if (ang < -Math.PI / 2) ang += Math.PI * 2;
+        const hit = allocSliceGeometry.find(g => ang >= g.start && ang <= g.end);
+        selectedSliceKey = hit ? (selectedSliceKey === hit.key ? null : hit.key) : null;
+        renderAnalytics();
+      });
+      document.getElementById('allocOpenHoldingBtn').addEventListener('click', () => {
+        if (selectedSliceKey && selectedSliceKey !== 'CASH') openDetail(selectedSliceKey);
+      });
+
+      document.querySelectorAll('#allocFilterBar .af-btn').forEach(b => b.addEventListener('click', () => {
+        allocFilter = b.dataset.af; selectedSliceKey = null; renderAnalytics();
+      }));
+
+      document.getElementById('equalWeightBtn').addEventListener('click', () => {
+        const items = state.holdings.filter(h => allocFilter === 'all' ? true : h.source === allocFilter);
+        if (!items.length) return;
+        const eq = Math.floor(100 / items.length);
+        items.forEach((h, i) => { h.targetPct = i === items.length - 1 ? 100 - eq * (items.length - 1) : eq; });
+        if (allocFilter === 'all') state.targetCashPct = 0;
+        saveState(); renderAnalytics(); toast('Equal target weights applied', 'purple');
+      });
+
+      document.getElementById('searchInput').addEventListener('input', renderHome);
+      document.getElementById('sortSelect').addEventListener('change', renderHome);
+      document.getElementById('pillToggleBtn').addEventListener('click', () => {
+        const order = ['price', 'returnAbs', 'returnPct', 'equity'];
+        state.metricPill = order[(order.indexOf(state.metricPill) + 1) % order.length];
+        saveState(); renderHome();
+      });
+
+      // Add/Sell modal
+      document.getElementById('openAddBtn').addEventListener('click', () => openAddModal('BUY'));
+      document.getElementById('sideAddBtn').addEventListener('click', () => openAddModal('BUY'));
+      document.getElementById('addBotBtn').addEventListener('click', () => openAddModal('BUY', null, true));
+      document.getElementById('closeAddModalBtn').addEventListener('click', () => document.getElementById('addModal').classList.add('hidden'));
+      document.getElementById('modeBuyBtn').addEventListener('click', () => { tradeMode = 'BUY'; updateTradeModeUI(); });
+      document.getElementById('modeSellBtn').addEventListener('click', () => { tradeMode = 'SELL'; updateTradeModeUI(); });
+      document.getElementById('inShares').addEventListener('input', updateOrderEst);
+      document.getElementById('inBuyPrice').addEventListener('input', updateOrderEst);
+      document.getElementById('inIsBot').addEventListener('change', e => document.getElementById('botExtraFields').classList.toggle('hidden', !e.target.checked));
+
+      document.getElementById('tradeForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const ticker = document.getElementById('inTicker').value.trim().toUpperCase();
+        const name = document.getElementById('inName').value.trim();
+        const shares = parseFloat(document.getElementById('inShares').value);
+        const buyPrice = parseFloat(document.getElementById('inBuyPrice').value);
+        const curPrice = parseFloat(document.getElementById('inCurPrice').value) || buyPrice;
+        const isBot = document.getElementById('inIsBot').checked;
+        const atr = parseFloat(document.getElementById('inAtr').value) || 0;
+        const stopOverride = parseFloat(document.getElementById('inStop').value) || 0;
+        const daysHeld = parseInt(document.getElementById('inDay').value, 10) || 1;
+        const adjCash = document.getElementById('inAdjustCash').checked;
+
+        if (!ticker || !(shares > 0) || !(buyPrice > 0)) return;
+        const existing = state.holdings.find(h => h.ticker === ticker);
+
+        if (tradeMode === 'BUY') {
+          const stopLoss = stopOverride > 0 ? stopOverride : (atr > 0 ? Math.max(0.01, buyPrice - 2 * atr) : (existing?.stopLoss || 0));
+          if (existing) {
+            const ns = existing.shares + shares;
+            existing.avgCost = ((existing.shares * existing.avgCost) + shares * buyPrice) / ns;
+            existing.shares = ns;
+            existing.prevClose = existing.price;
+            existing.price = curPrice;
+            if (name) existing.name = name;
+            if (isBot) { existing.source = 'rs-bot'; existing.atr = atr || existing.atr; existing.stopLoss = stopLoss; existing.daysHeld = daysHeld; }
+          } else {
+            state.holdings.push({
+              id: 'h-' + Date.now(), ticker, name: name || ticker, shares, avgCost: buyPrice,
+              price: curPrice, prevClose: buyPrice, source: isBot ? 'rs-bot' : 'core',
+              atr: isBot && atr > 0 ? atr : undefined, stopLoss: isBot && stopLoss > 0 ? stopLoss : undefined,
+              daysHeld: isBot ? daysHeld : undefined, targetPct: 0
+            });
+          }
+          if (adjCash) state.cash = Math.max(0, state.cash - shares * buyPrice);
+          toast(`Added ${fmtShares(shares)} ${ticker}`);
+        } else {
+          if (!existing || existing.shares < shares - 1e-6) { toast(`Not enough ${ticker} shares`, 'err'); return; }
+          const pnl = (buyPrice - existing.avgCost) * shares;
+          state.realizedPnl += pnl;
+          existing.shares = Math.max(0, existing.shares - shares);
+          if (existing.shares < 1e-6) {
+            state.holdings = state.holdings.filter(h => h.id !== existing.id);
+            document.getElementById('detailModal').classList.add('hidden');
+          }
+          if (adjCash) state.cash += shares * buyPrice;
+          toast(`Sold ${fmtShares(shares)} ${ticker} (${fmtUSD(pnl, true)})`);
+        }
+
+        saveState();
+        document.getElementById('addModal').classList.add('hidden');
+        renderAll();
+      });
+
+      // Detail Modal actions
+      document.getElementById('closeDetailBtn').addEventListener('click', () => document.getElementById('detailModal').classList.add('hidden'));
+      document.getElementById('dQuickPriceSave').addEventListener('click', () => {
+        const h = state.holdings.find(x => x.id === activeDetailId);
+        const np = parseFloat(document.getElementById('dQuickPriceInput').value);
+        if (!h || !(np > 0)) return;
+        h.prevClose = h.price; h.price = np;
+        saveState(); renderAll(); openDetail(h.id);
+        toast(`Updated ${h.ticker} to ${fmtUSD(np)}`);
+      });
+      document.getElementById('dBuyMoreBtn').addEventListener('click', () => {
+        const h = state.holdings.find(x => x.id === activeDetailId);
+        document.getElementById('detailModal').classList.add('hidden');
+        openAddModal('BUY', h);
+      });
+      document.getElementById('dSellBtn').addEventListener('click', () => {
+        const h = state.holdings.find(x => x.id === activeDetailId);
+        document.getElementById('detailModal').classList.add('hidden');
+        openAddModal('SELL', h);
+      });
+      document.getElementById('dDeleteBtn').addEventListener('click', () => {
+        const h = state.holdings.find(x => x.id === activeDetailId);
+        if (!h) return;
+        state.holdings = state.holdings.filter(x => x.id !== activeDetailId);
+        saveState(); document.getElementById('detailModal').classList.add('hidden');
+        toast(`Removed ${h.ticker}`, 'purple'); renderAll();
+      });
+
+      // Cash Modal
+      document.getElementById('cashBtn').addEventListener('click', () => {
+        document.getElementById('cashCurLabel').textContent = fmtUSD(state.cash);
+        document.getElementById('cashInput').value = '';
+        document.getElementById('cashModal').classList.remove('hidden');
+      });
+      document.getElementById('closeCashBtn').addEventListener('click', () => document.getElementById('cashModal').classList.add('hidden'));
+      document.getElementById('cashAddBtn').addEventListener('click', () => {
+        const amt = parseFloat(document.getElementById('cashInput').value);
+        if (!(amt > 0)) return;
+        state.cash += amt; saveState();
+        document.getElementById('cashModal').classList.add('hidden');
+        renderAll(); toast(`Added ${fmtUSD(amt)} cash`);
+      });
+      document.getElementById('cashSetBtn').addEventListener('click', () => {
+        const amt = parseFloat(document.getElementById('cashInput').value);
+        if (isNaN(amt) || amt < 0) return;
+        state.cash = amt; saveState();
+        document.getElementById('cashModal').classList.add('hidden');
+        renderAll(); toast(`Cash set to ${fmtUSD(amt)}`);
+      });
+
+      // ==================== AUTO-SYNC WITH GITHUB REPO ====================
+      async function syncFromRepo(manual = false) {
+        const icon = document.getElementById('syncIcon');
+        const statusEl = document.getElementById('syncStatusText');
+        if (icon) icon.classList.add('animate-spin');
+
+        let syncedPositions = false;
+        let syncedPrices = false;
+        let posCount = 0;
+
+        const cacheBust = `?t=${Date.now()}`;
+
+        // 1. Fetch positions.json (RS Bot trades pushed via Telegram)
+        try {
+          const res = await fetch(`./positions.json${cacheBust}`, { cache: 'no-store' });
+          if (res.ok) {
+            const raw = await res.json();
+            const list = Array.isArray(raw)
+              ? raw
+              : (Array.isArray(raw.positions)
+                ? raw.positions
+                : Object.entries(raw).map(([k, v]) => Object.assign({ ticker: k }, v)));
+
+            const activeBotTickers = new Set();
+            list.forEach(item => {
+              const ticker = String(item.ticker || item.symbol || '').trim().toUpperCase();
+              if (!ticker) return;
+              activeBotTickers.add(ticker);
+              const entry = Number(item.entry_price ?? item.entry ?? item.avg_cost ?? item.avgCost ?? item.price ?? 0);
+              const shares = Number(item.shares ?? item.qty ?? item.quantity ?? 1);
+              const stop = Number(item.stop_loss ?? item.trailing_stop ?? item.stop ?? 0);
+              const atr = Number(item.atr ?? 0);
+              const days = Number(item.days_held ?? item.sessions_held ?? item.days ?? 1);
+              const cur = Number(item.current_price ?? item.price ?? entry);
+
+              const ex = state.holdings.find(h => h.ticker === ticker);
+              if (ex) {
+                ex.source = 'rs-bot';
+                if (entry > 0) ex.avgCost = entry;
+                if (shares > 0) ex.shares = shares;
+                if (stop > 0) ex.stopLoss = stop;
+                if (atr > 0) ex.atr = atr;
+                if (days > 0) ex.daysHeld = days;
+                if (cur > 0 && !ex.price) ex.price = cur;
+              } else if (entry > 0 || cur > 0) {
+                state.holdings.push({
+                  id: 'bot-' + ticker,
+                  ticker,
+                  name: item.name || ticker,
+                  shares: shares > 0 ? shares : 1,
+                  avgCost: entry > 0 ? entry : cur,
+                  price: cur > 0 ? cur : entry,
+                  prevClose: entry > 0 ? entry : cur,
+                  source: 'rs-bot',
+                  atr: atr > 0 ? atr : undefined,
+                  stopLoss: stop > 0 ? stop : undefined,
+                  daysHeld: days > 0 ? days : 1,
+                  targetPct: 0
+                });
+              }
+              posCount++;
+            });
+
+            // Remove closed bot positions no longer present in positions.json (keeps manual core holdings intact)
+            state.holdings = state.holdings.filter(h => h.source !== 'rs-bot' || activeBotTickers.has(h.ticker));
+            syncedPositions = true;
+          }
+        } catch (e) {}
+
+        // 2. Fetch prices.json (generated by GitHub Actions + yfinance)
+        try {
+          const res = await fetch(`./prices.json${cacheBust}`, { cache: 'no-store' });
+          if (res.ok) {
+            const pdata = await res.json();
+            const map = pdata.prices || pdata;
+            state.holdings.forEach(h => {
+              const quote = map[h.ticker];
+              if (quote && typeof quote === 'object' && Number(quote.price) > 0) {
+                h.prevClose = Number(quote.prev_close ?? quote.prevClose ?? h.price);
+                h.price = Number(quote.price);
+              } else if (typeof quote === 'number' && quote > 0) {
+                h.price = quote;
+              }
+            });
+            syncedPrices = true;
+          }
+        } catch (e) {}
+
+        if (icon) icon.classList.remove('animate-spin');
+
+        if (syncedPositions || syncedPrices) {
+          saveState();
+          renderAll();
+          if (statusEl) {
+            statusEl.textContent = `Synced ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+            statusEl.style.color = '#00C805';
+          }
+          if (manual) toast(`Synced ${posCount} bot positions & prices`);
+        } else {
+          if (statusEl) {
+            statusEl.textContent = 'Local mode';
+            statusEl.style.color = 'var(--text-muted)';
+          }
+          if (manual) toast('No repo JSON found here (local mode)', 'purple');
+        }
+      }
+
+      document.getElementById('syncRepoBtn').addEventListener('click', () => syncFromRepo(true));
+
+      window.addEventListener('resize', () => { clearTimeout(window.__r); window.__r = setTimeout(redrawVisibleCharts, 80); });
+
+      applyTheme();
+      switchTab('home');
+      syncFromRepo(false);
+    })();
+  </script>
+</body>
+</html>

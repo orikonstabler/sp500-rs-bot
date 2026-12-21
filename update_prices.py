@@ -7,7 +7,7 @@ POSITIONS_FILE = "positions.json"
 PRICES_FILE = "prices.json"
 
 # Add any extra Core tickers you hold manually
-EXTRA_TICKERS = ["MU" , "NVDA" , "TSM" , "CRWD" , "GE" , "SNDK" , "LLY" , "CELH" , "XOM" , "MRNA" , "ORCL" , "CBRS" ]
+EXTRA_TICKERS = ["IREN" , "MU" , "NVDA" , "TSM" , "CRWD" , "GE" , "SNDK" , "LLY" , "CELH" , "XOM" , "MRNA" , "ORCL" , "CBRS" ]
 
 with open(POSITIONS_FILE, "r", encoding="utf-8") as f:
     raw = json.load(f)

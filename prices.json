@@ -1,89 +1,89 @@
 {
-  "updated_at": "2027-01-01T00:57:46.897745+00:00",
+  "updated_at": "2027-01-01T01:39:57.642246+00:00",
   "prices": {
     "CBRS": {
-      "price": 111.16,
-      "prev_close": 114.18,
-      "vol_1y": 1.1665,
-      "ret_1y": -0.6427
+      "price": 114.18,
+      "prev_close": 118.96,
+      "vol_1y": 1.1699,
+      "ret_1y": -0.6329
     },
     "CELH": {
-      "price": 31.92,
-      "prev_close": 32.68,
-      "vol_1y": 0.5802,
-      "ret_1y": -0.3316
+      "price": 32.68,
+      "prev_close": 33.25,
+      "vol_1y": 0.581,
+      "ret_1y": -0.3156
     },
     "CRWD": {
-      "price": 269.57,
-      "prev_close": 272.1,
-      "vol_1y": 0.6099,
-      "ret_1y": 1.3773
+      "price": 272.1,
+      "prev_close": 263.13,
+      "vol_1y": 0.611,
+      "ret_1y": 1.3996
     },
     "GE": {
-      "price": 340.96,
-      "prev_close": 351.43,
-      "vol_1y": 0.3529,
-      "ret_1y": 0.0689
+      "price": 351.43,
+      "prev_close": 354.47,
+      "vol_1y": 0.3523,
+      "ret_1y": 0.1017
     },
     "IREN": {
-      "price": 12.63,
-      "prev_close": 13.04,
-      "vol_1y": 1.1156,
-      "ret_1y": -0.7042
+      "price": 13.04,
+      "prev_close": 14.12,
+      "vol_1y": 1.1175,
+      "ret_1y": -0.6946
     },
     "LLY": {
-      "price": 1326.73,
-      "prev_close": 1339.25,
-      "vol_1y": 0.3485,
-      "ret_1y": 0.2355
+      "price": 1339.25,
+      "prev_close": 1350.39,
+      "vol_1y": 0.349,
+      "ret_1y": 0.2471
     },
     "MRNA": {
-      "price": 255.01,
-      "prev_close": 259.88,
-      "vol_1y": 1.3042,
-      "ret_1y": 7.2634
+      "price": 259.88,
+      "prev_close": 251.0,
+      "vol_1y": 1.3065,
+      "ret_1y": 7.4213
     },
     "MU": {
-      "price": 680.03,
-      "prev_close": 698.22,
-      "vol_1y": 0.8774,
-      "ret_1y": 1.158
+      "price": 698.22,
+      "prev_close": 712.35,
+      "vol_1y": 0.8786,
+      "ret_1y": 1.2157
     },
     "NVDA": {
-      "price": 134.85,
-      "prev_close": 136.67,
-      "vol_1y": 0.5311,
-      "ret_1y": -0.2831
+      "price": 136.67,
+      "prev_close": 140.11,
+      "vol_1y": 0.5321,
+      "ret_1y": -0.2735
     },
     "ORCL": {
-      "price": 111.04,
-      "prev_close": 113.42,
-      "vol_1y": 0.6154,
-      "ret_1y": -0.425
+      "price": 113.42,
+      "prev_close": 115.26,
+      "vol_1y": 0.6163,
+      "ret_1y": -0.4127
     },
     "SNDK": {
-      "price": 83.77,
-      "prev_close": 85.55,
-      "vol_1y": 1.1275,
-      "ret_1y": 1.4348
+      "price": 85.55,
+      "prev_close": 86.52,
+      "vol_1y": 1.1295,
+      "ret_1y": 1.4866
     },
     "TSM": {
-      "price": 339.09,
-      "prev_close": 341.38,
-      "vol_1y": 0.4704,
-      "ret_1y": 0.0726
+      "price": 341.38,
+      "prev_close": 342.59,
+      "vol_1y": 0.4713,
+      "ret_1y": 0.0799
     },
     "VRAX": {
-      "price": 2.29,
-      "prev_close": 2.17,
-      "vol_1y": 1.8856,
-      "ret_1y": -0.9404
+      "price": 2.17,
+      "prev_close": 1.62,
+      "vol_1y": 1.8882,
+      "ret_1y": -0.9435
     },
     "XOM": {
-      "price": 163.73,
-      "prev_close": 161.81,
-      "vol_1y": 0.2805,
-      "ret_1y": 0.3703
+      "price": 161.81,
+      "prev_close": 162.84,
+      "vol_1y": 0.2809,
+      "ret_1y": 0.3542
     }
   }
 }
